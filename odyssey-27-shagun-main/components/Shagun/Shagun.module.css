@@ -1,0 +1,720 @@
+/* Sizes are in the fest site's rem (html is clamp(11.5px, .8333vw, 21px)),
+   and colours are its tokens: --cream --ivory --gold --ink --rani --brown. */
+
+.root {
+  --pen: #1f3a93; /* blue ballpoint: only for what the visitor adds */
+  --lift: 0 0.2rem 0.3rem rgb(60 10 0 / 0.35), 0 1.4rem 2rem -0.6rem rgb(60 10 0 / 0.55);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.word {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 0.24em;
+  line-height: 1;
+}
+
+.word svg {
+  flex: none;
+  max-width: none;
+  height: 1.3em;
+  margin: -0.2em 0 -0.12em;
+  fill: currentColor;
+  overflow: visible;
+}
+
+.give,
+.register {
+  width: min(100% - 2 * var(--gutter), 100rem);
+  margin-inline: auto;
+}
+
+/* ---------- The lifafa and the amounts ---------- */
+.give {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: start;
+  gap: 3.5rem;
+}
+
+.choose {
+  padding: 2.4rem 2.75rem 2.5rem;
+  border-radius: 1.75rem;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.rates {
+  min-width: 0;
+}
+
+.rates legend {
+  padding: 0;
+  margin-bottom: 0.8rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.rates > label {
+  position: relative;
+  display: grid;
+  grid-template-columns: 10.5rem 1fr;
+  align-items: baseline;
+  cursor: pointer;
+}
+
+.sum {
+  position: relative;
+  justify-self: start;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.6;
+}
+
+.rates > label:hover .sum {
+  color: var(--rani);
+}
+
+.rates > label:has(:focus-visible) {
+  outline: 2px solid var(--rani);
+  outline-offset: 2px;
+}
+
+.penCircle {
+  position: absolute;
+  inset: 0.1rem -1.2rem 0;
+  width: calc(100% + 2.4rem);
+  max-width: none;
+  height: calc(100% - 0.2rem);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.penCircle path {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  animation: draw 0.45s ease-out;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.other {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.other input,
+.slip input {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-family: var(--font-caveat, Caveat), cursive;
+  font-weight: 600;
+  color: var(--pen);
+}
+
+.other input {
+  width: 11rem;
+  border-bottom: 1.5px solid var(--ink);
+  font-size: 2.6rem;
+  line-height: 1.25;
+}
+
+.reason {
+  margin-top: 1.4rem;
+  min-height: 4.5em;
+  font-size: 1.4rem;
+}
+
+.textButton {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.seal {
+  min-height: 4.75rem;
+  margin-top: 1rem;
+  padding: 0.7rem 2.4rem;
+  border-radius: 99rem;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: transform 0.16s var(--out), background-color 0.2s;
+}
+
+.seal:hover {
+  background: #7d1a0a;
+}
+
+.seal:active {
+  transform: scale(0.97);
+}
+
+.fine {
+  margin-top: 1.4rem;
+  font-size: 1.25rem;
+}
+
+/* ---------- The envelope itself, sized by its own width ---------- */
+.lifafaBox {
+  container-type: inline-size;
+}
+
+.lifafa {
+  --peek: 17cqw;
+  position: relative;
+  padding-top: var(--peek);
+  perspective: 120rem;
+}
+
+.flap {
+  position: absolute;
+  inset: 0 0.6cqw auto;
+  height: calc(var(--peek) + 1px);
+  clip-path: polygon(0 100%, 7% 22%, 9% 9%, 12% 2%, 15% 0, 85% 0, 88% 2%, 91% 9%, 93% 22%, 100% 100%);
+  /* bare inside of the paper, with the strip of gum along the edge */
+  background: linear-gradient(#ecd0a4 0 2.6cqw, var(--cream) 2.6cqw);
+  transform-origin: bottom;
+  transition: transform 0.5s 0.25s ease-in;
+}
+
+.back {
+  position: absolute;
+  inset: var(--peek) 0 0;
+  background: #ecd6b5;
+  border-radius: 0.4rem;
+  box-shadow: var(--lift);
+}
+
+.bundle {
+  position: absolute;
+  inset: 4.5cqw 8cqw auto;
+  height: 30cqw;
+  transition: transform 0.4s ease-in;
+}
+
+.note {
+  position: absolute;
+  width: 90%;
+  animation: tuck 0.35s ease-out backwards;
+}
+
+.note svg {
+  width: 100%;
+  filter: drop-shadow(0 -1px 1px rgb(60 20 10 / 0.3));
+}
+
+.figure {
+  font-weight: 700;
+}
+
+.hindiFigure {
+  font-family: "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", sans-serif;
+  font-weight: 700;
+}
+
+@keyframes tuck {
+  from {
+    transform: translateY(-3.5cqw);
+  }
+}
+
+.sealed .bundle {
+  transform: translateY(14cqw);
+}
+
+.sealed .flap {
+  transform: rotateX(-180deg);
+}
+
+.face {
+  position: relative;
+  aspect-ratio: 2.12;
+  background: var(--rani) url("/img/buti.svg");
+  border-radius: 0.4rem;
+  /* thumb notch */
+  mask: radial-gradient(circle 3.4cqw at 50% 0, transparent 97%, #000);
+}
+
+.frame {
+  position: absolute;
+  inset: 1.7cqw;
+  border: 0.28cqw solid var(--gold);
+  overflow: hidden;
+}
+
+.kairi {
+  position: absolute;
+  left: -3.5cqw;
+  top: 2cqw;
+  height: 52cqw;
+  max-width: none;
+}
+
+.foilTitle {
+  position: absolute;
+  left: 42.5cqw;
+  top: 5cqw;
+  font-size: 11.4cqw;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.coinSpot {
+  position: absolute;
+  right: 5cqw;
+  top: 5.2cqw;
+  width: 11.5cqw;
+  aspect-ratio: 1;
+}
+
+.glue {
+  position: absolute;
+  inset: 6% -7% -8% 5%;
+  border-radius: 47% 53% 44% 56% / 55% 46% 54% 45%;
+  background: rgb(255 236 200 / 0.34);
+  rotate: 20deg;
+}
+
+.coin {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 50%;
+  rotate: -9deg;
+  filter: drop-shadow(0 1px 1px rgb(40 0 10 / 0.6));
+}
+
+.coin svg,
+.falling svg {
+  width: 100%;
+}
+
+.coin:disabled {
+  cursor: default;
+}
+
+.coinTug {
+  animation: tug 0.3s ease-in-out;
+}
+
+@keyframes tug {
+  30% {
+    transform: translate(2px, -3px) rotate(7deg);
+  }
+  65% {
+    transform: translate(-1px, 1px) rotate(-4deg);
+  }
+}
+
+.coinOff {
+  transform: translate(-28%, 62%) rotate(38deg);
+  filter: drop-shadow(1px 4px 3px rgb(40 0 10 / 0.6));
+  animation: comeOff 0.35s ease-in;
+}
+
+@keyframes comeOff {
+  from {
+    transform: none;
+  }
+}
+
+.slip {
+  position: absolute;
+  left: 42.5cqw;
+  right: 5cqw;
+  bottom: 4.4cqw;
+  padding: 0.7rem 1.3rem 1.2rem;
+  background: var(--ivory);
+}
+
+.slip label {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--rani);
+}
+
+.slip input {
+  display: block;
+  width: 100%;
+  border-bottom: 1.5px dotted var(--rani);
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+.slip input + label + input {
+  font-size: 1.9rem;
+  line-height: 1.45;
+}
+
+.slip input::placeholder {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: #8a5a48;
+  opacity: 1;
+}
+
+.slip input:focus-visible,
+.other input:focus-visible {
+  outline: 0;
+  border-bottom: 2px solid var(--pen);
+}
+
+.peelLine {
+  margin-top: 1.3rem;
+  font-size: 1.4rem;
+}
+
+/* ---------- Coins for the kids ---------- */
+.toss {
+  margin-top: 0.4rem;
+  font-size: 1.4rem;
+}
+
+.shower {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.falling {
+  position: absolute;
+  top: 0;
+  width: 4.75rem;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: manipulation;
+  filter: drop-shadow(0 3px 3px rgb(60 10 0 / 0.45));
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-6rem) rotate(-50deg);
+  }
+  to {
+    transform: translateY(calc(100vh + 6rem)) rotate(200deg);
+  }
+}
+
+/* ---------- The register ---------- */
+.register {
+  padding-block: 7rem 2rem;
+}
+
+.registerIntro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 4rem;
+  margin-bottom: 2.4rem;
+}
+
+.registerIntro h2 {
+  flex: none;
+  font-size: 6.5rem;
+  color: var(--ivory);
+}
+
+.registerIntro p {
+  max-width: 41rem;
+}
+
+.book {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0.8rem 0.9rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--rani); /* red cloth cover showing around the pages */
+  color: var(--ink);
+  box-shadow: var(--lift);
+}
+
+.page {
+  --rule: 3.1rem;
+  --margin: 4.4rem;
+  padding: 0 2rem var(--rule) 0;
+  background:
+    linear-gradient(90deg, transparent calc(var(--margin) - 4px), #cf5a5a 0 calc(var(--margin) - 3px), transparent 0 calc(var(--margin) - 1px), #cf5a5a 0 var(--margin), transparent 0),
+    repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px), #b3bfc4 0 var(--rule)) 0 -0.6rem / 100% calc(100% + 0.6rem),
+    var(--field);
+  font-size: 1.5rem;
+  line-height: var(--rule);
+}
+
+.page:first-child {
+  box-shadow: inset -1.4rem 0 1.6rem -1.4rem rgb(93 50 4 / 0.5);
+}
+
+.page:last-child {
+  box-shadow: inset 1.4rem 0 1.6rem -1.4rem rgb(93 50 4 / 0.5);
+}
+
+.page h3,
+.kind h4 {
+  display: flex;
+  align-items: flex-end;
+}
+
+.page h3 {
+  height: calc(var(--rule) * 2);
+  padding-left: calc(var(--margin) + 1.2rem);
+  font-size: 3.4rem;
+  color: var(--rani);
+}
+
+/* The site styles every table on a page, so these start from .book to win. */
+.book .cash {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.book .cash tbody tr {
+  border: 0;
+}
+
+.book .cash :is(th, td) {
+  height: var(--rule);
+  padding: 0;
+  vertical-align: top;
+  text-align: left;
+  font-weight: 400;
+}
+
+.book .cash thead th {
+  font-size: 1.25rem;
+  color: var(--rani);
+}
+
+.book .cash :is(th, td):first-child {
+  width: var(--margin);
+  text-align: center;
+}
+
+.book .cash :is(th, td):nth-child(2) {
+  padding-left: 1.2rem;
+}
+
+.book .cash :is(th, td):nth-child(3) {
+  text-align: right;
+}
+
+.book .cash .emptyLine {
+  color: var(--brown);
+}
+
+.book .written td,
+.signature {
+  font-family: var(--font-caveat, Caveat), cursive;
+  font-size: 2.3rem;
+  font-weight: 600;
+  color: var(--pen);
+  overflow-wrap: anywhere;
+}
+
+.written td span {
+  display: block;
+  font-size: 1.9rem;
+}
+
+.blankLines {
+  overflow: hidden;
+}
+
+.kind {
+  padding: 0 0 0 calc(var(--margin) + 1.2rem);
+  list-style: none;
+}
+
+.kind li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1.5rem;
+}
+
+.kind h4 {
+  height: var(--rule);
+  font-size: 2.6rem;
+}
+
+.kind p {
+  grid-column: 1 / -1;
+}
+
+.kind em {
+  font-style: normal;
+  color: var(--rani);
+}
+
+.pledge {
+  grid-area: 1 / 2;
+  display: flex;
+  gap: 1.2rem;
+}
+
+.pledge .textButton {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1100px) {
+  .give {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem;
+  }
+
+  .reason {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .choose {
+    padding: 2rem;
+  }
+
+  .register {
+    padding-top: 5rem;
+  }
+
+  .registerIntro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .registerIntro h2 {
+    font-size: 5rem;
+  }
+
+  .book {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page {
+    --margin: 3.2rem;
+    padding-right: 1.2rem;
+  }
+
+  .page:first-child,
+  .page:last-child {
+    box-shadow: none;
+  }
+
+  .blankLines {
+    max-height: calc(var(--rule) * 2);
+  }
+
+  /* the signature gets a line of its own */
+  .pledge {
+    display: contents;
+  }
+
+  .pledge .textButton {
+    grid-area: 1 / 2;
+  }
+
+  .pledge .signature {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* Narrow: the upright kind of lifafa */
+@container (max-width: 460px) {
+  .lifafa {
+    --peek: 24cqw;
+  }
+
+  .bundle {
+    top: 7cqw;
+  }
+
+  .sealed .bundle {
+    transform: translateY(22cqw);
+  }
+
+  .face {
+    aspect-ratio: 0.86;
+    mask-image: radial-gradient(circle 6cqw at 50% 0, transparent 97%, #000);
+  }
+
+  .frame {
+    inset: 3cqw;
+    border-width: 0.5cqw;
+  }
+
+  .kairi {
+    left: auto;
+    right: -9cqw;
+    top: 27cqw;
+    height: 92cqw;
+  }
+
+  .foilTitle {
+    left: 8cqw;
+    top: 11cqw;
+    font-size: 18cqw;
+  }
+
+  .coinSpot {
+    right: 8cqw;
+    top: 11cqw;
+    width: 18cqw;
+  }
+
+  .slip {
+    left: 8cqw;
+    right: 8cqw;
+    bottom: 8cqw;
+  }
+
+  .slip input {
+    font-size: 2.8rem;
+  }
+
+  .slip input + label + input {
+    font-size: 2.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .falling {
+    top: 35%;
+    animation: appear 2.4s linear !important;
+  }
+
+  @keyframes appear {
+    from,
+    to {
+      opacity: 1;
+    }
+  }
+}

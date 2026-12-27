@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Coin from "./Coin";
 import { inr } from "./money";
-import styles from "./shagun.module.css";
+import styles from "./Shagun.module.css";
 
 const SECONDS = 12;
 

@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import Coin from "./Coin";
 import Note from "./Note";
+import Word from "./Word";
 import { breakdown, inr } from "./money";
-import styles from "./shagun.module.css";
+import styles from "./Shagun.module.css";
 
 // How each note sits in the bundle: [left %, top cqw, degrees]
 const BUNDLE = [
@@ -85,12 +86,12 @@ export default function Lifafa({
         <div className={styles.face}>
           <div className={styles.frame} aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/kairi.svg" alt="" className={styles.kairi} />
+            <img src="/img/kairi.svg" alt="" className={styles.kairi} />
           </div>
 
-          <p className={styles.foilTitle} lang="hi">
-            शगुन
-          </p>
+          <div className={styles.foilTitle}>
+            <Word>shagun</Word>
+          </div>
 
           <div className={styles.coinSpot}>
             <span className={styles.glue} aria-hidden="true" />
@@ -122,7 +123,7 @@ export default function Lifafa({
               readOnly={sealed}
               onChange={(e) => onName(e.target.value)}
             />
-            <label className="sr-only" htmlFor="blessingMsg">
+            <label className={styles.sr} htmlFor="blessingMsg">
               A line for them (optional)
             </label>
             <input

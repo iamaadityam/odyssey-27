@@ -1,5 +1,10 @@
-import ShagunClient from "@/components/ShagunClient";
+import Shagun from "@/components/Shagun";
+import SiteShell from "./SiteShell";
 
-export default function HomePage() {
-  return <ShagunClient />;
+export default function Page() {
+  return (
+    <SiteShell>
+      <Shagun />
+    </SiteShell>
+  );
 }

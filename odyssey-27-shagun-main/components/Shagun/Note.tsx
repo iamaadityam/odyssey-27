@@ -1,4 +1,5 @@
 import type { NoteValue } from "./money";
+import styles from "./Shagun.module.css";
 
 // Paper and print colours follow the current series, so the amount is
 // recognisable from the strip that sticks out of the envelope.
@@ -43,13 +44,13 @@ export default function Note({ value }: { value: NoteValue }) {
       />
       <g fill={print}>
         <path d="M206 0h3.4v132H206z" opacity=".75" />
-        <text x="14" y="31" fontSize="23" className="hindiFigure">
+        <text x="14" y="31" fontSize="23" className={styles.hindiFigure}>
           {deva}
         </text>
-        <text x="286" y="31" fontSize="24" textAnchor="end" className="noteFigure">
+        <text x="286" y="31" fontSize="24" textAnchor="end" className={styles.figure}>
           ₹{value}
         </text>
-        <text x="14" y="118" fontSize="34" className="noteFigure">
+        <text x="14" y="118" fontSize="34" className={styles.figure}>
           {value}
         </text>
       </g>
