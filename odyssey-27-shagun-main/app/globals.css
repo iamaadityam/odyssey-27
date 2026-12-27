@@ -1,0 +1,46 @@
+:root {
+  --table: #f0a62f; /* haldi-yellow tabletop */
+  --maroon: #5d1004;
+  --rani: #a6133a;
+  --foil: #e3b04b;
+  --ivory: #fff3dc;
+  --page: #f9f0d9;
+  --pen: #1f3a93; /* blue ballpoint: only ever used for what the visitor adds */
+  --night: #231049;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--maroon);
+  background: var(--table);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
